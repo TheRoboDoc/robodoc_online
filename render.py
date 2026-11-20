@@ -1,5 +1,9 @@
-import markdown
+from pathlib import Path
 
-def render_markdown(filepath: str) -> str:
-    with open(filepath, "r", encoding="utf-8") as f:
-        return markdown.markdown(f.read())
+import markdown
+from markupsafe import Markup
+
+
+def render_markdown(filepath: Path) -> Markup:
+    source = filepath.read_text(encoding="utf-8-sig")
+    return Markup(markdown.markdown(source, extensions=["extra", "sane_lists", "toc"]))

@@ -1,57 +1,59 @@
-# RoboDoc Terminal Node
+# RoboDoc
 
-A retro CRT-themed personal website for **The RoboDoc**.
-Built with Flask, Markdown, and terminal aesthetic rituals.
+Source for [robodoc.online](https://robodoc.online/). The site reads the Markdown files in `content/` when you open a page.
 
-## Features
+## Run locally
 
--  CRT-style UI with glowing green terminal text
--  Content served from `content/` folder using Markdown
--  Auto-generated navigation with indentation-aware hierarchy
--  Animated "loading in_" intro + typewriter effect
--  Session-aware animation (only on first visit)
+Use Python 3.11 or later. Run these commands from this folder.
 
-##  Folder Structure
+**Windows (PowerShell)**
 
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe app.py
 ```
 
-robodoc\_online/
-├── app.py
-├── nav.py, routes.py, render.py
-├── content/              # Markdown content structure
-├── static/
-│   ├── css/style.css     # CRT styling
-│   ├── js/nav.js         # Loader and typewriter logic
-│   ├── img/              # Logo, favicon, etc.
-│   └── fonts/            # BigBlueTerminal or other .ttf
-├── templates/
-│   ├── base.html
-│   └── 404.html
-├── requirements.txt
-└── README.md
+**Linux**
 
+On Debian or Ubuntu, the `python3-venv` package provides virtual environment support.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python app.py
 ```
 
-## Running Locally
+Open <http://127.0.0.1:5000/>.
 
-```bash
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-python app.py
+## Host on Windows or Linux
+
+Run Waitress on the host and point your HTTPS reverse proxy at port 8000. Configure the proxy to pass requests to the app as they come in, including the path.
+
+**Windows (PowerShell)**
+
+```powershell
+.\.venv\Scripts\waitress-serve.exe --listen=127.0.0.1:8000 app:app
 ```
 
-Then open [http://127.0.0.1:5000](http://127.0.0.1:5000)
+**Linux**
 
-## Requirements
+```sh
+.venv/bin/waitress-serve --listen=127.0.0.1:8000 app:app
+```
 
-* Python 3.12+
-* Flask
-* Markdown
+## Add a page
 
-## Live Site
+`content/content.md` is the home page. To add a page, create a folder and put a UTF-8 file named `content.md` in it. Start the file with a Markdown heading. For example, `content/recipes/banana bread/content.md` is served at `/recipes/banana%20bread/`. Add more folders the same way. Pages appear in the sidebar and on their parent page automatically. Existing URLs without a final slash redirect to the corresponding page.
 
-[https://robodoc.online](https://robodoc.online)
+Put images beside `content.md` or in a subfolder and link them using relative paths. Spaces in a Markdown link target can be enclosed in angle brackets. Use a relative folder link for another page.
 
-> May your scrollwheel never desync.
-> May your packets remain pure.
+```markdown
+![Slice of banana bread](<photos/banana bread.jpg>)
+
+[Tomato sauce](<../tomato sauce/>)
+```
+
+Files in `content/` are public. The Markdown is intended for site authors and can contain inline HTML. Keep private files outside that folder. Site-wide styles, fonts, and branding live in `static/`.
+
+Run the content routing checks with `python -m unittest discover -s tests` from the activated virtual environment.

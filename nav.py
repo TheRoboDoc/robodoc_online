@@ -1,41 +1,54 @@
-import os
+from dataclasses import dataclass
+from pathlib import Path
 
-def build_nav(content_dir: str, active_path: str = "") -> list[tuple[str, str, int]]:
-    nav = []
 
-    def walk(current_path: str, depth=0):
-        if depth == 0:
-            root_content = os.path.join(content_dir, "content.md")
+@dataclass
+class Page:
+    path: tuple[str, ...]
+    children: list["Page"]
 
-            if os.path.isfile(root_content):
-                nav.append(("home", "/", 0))
+    @property
+    def name(self) -> str:
+        return page_name(self.path)
 
-        for entry in sorted(os.listdir(current_path)):
-            full_path = os.path.join(current_path, entry)
 
-            rel_path = os.path.relpath(full_path, content_dir)
+def page_name(path: tuple[str, ...]) -> str:
+    if not path:
+        return "Home"
+    name = path[-1]
+    return name[:1].upper() + name[1:]
 
-            url_path = "/" + rel_path.replace(os.sep, "/")
 
-            if os.path.isdir(full_path):
-                content_file = os.path.join(full_path, "content.md")
+def content_path(root: Path, *parts: str) -> Path | None:
+    if any(not part or part.startswith(".") or any(char in part for char in "\\:\0") for part in parts):
+        return None
 
-                if os.path.isfile(content_file):
-                    label = entry
+    candidate = root.joinpath(*parts)
+    try:
+        # Only publish files physically inside the content directory, including on Windows.
+        resolved = candidate.resolve()
+        if resolved == candidate:
+            return resolved
+    except (OSError, RuntimeError, ValueError):
+        pass
+    return None
 
-                    show = (
-                        depth == 0 or
-                        active_path == url_path or
-                        active_path.startswith(url_path + "/") or
-                        url_path.startswith(active_path + "/")
-                    )
 
-                    if show:
-                        nav.append((label, url_path, depth))
+def build_nav(root: Path, parent: tuple[str, ...] = ()) -> list[Page]:
+    folder = root.joinpath(*parent)
+    if not folder.is_dir():
+        return []
 
-                if active_path.startswith(url_path) or url_path.startswith(active_path):
-                    walk(full_path, depth + 1)
+    pages = []
+    for entry in sorted(folder.iterdir(), key=lambda item: (item.name.casefold(), item.name)):
+        path = (*parent, entry.name)
+        if not entry.is_dir() or content_path(root, *path) is None:
+            continue
 
-    walk(content_dir)
-
-    return nav
+        children = build_nav(root, path)
+        source = content_path(root, *path, "content.md")
+        if source and source.is_file():
+            pages.append(Page(path, children))
+        else:
+            pages.extend(children)
+    return pages

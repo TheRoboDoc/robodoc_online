@@ -1,47 +1,16 @@
-# External Uplinks
+# Links
 
-These are the verified data conduits of The RoboDoc Node.  
-All transmissions originate from the machine spirit’s authorized circuits.
+## Streams and videos
 
+- [Twitch](https://www.twitch.tv/the_robodoc)
+- [YouTube](https://www.youtube.com/@The_RoboDoc)
 
-## Primary Feeds
+## Code
 
-- [Twitch Stream Cogitator](https://www.twitch.tv/the_robodoc)  
-  Live operations, broadcasts, and machine-based rambling.
+- [GitHub](https://github.com/TheRoboDoc)
 
-- [YouTube Archive Node](https://www.youtube.com/@The_RoboDoc)  
-  Recorded missions and visual datalogs.
+## Social
 
-
-## Development & Code Relays
-
-- [GitHub Repositorium](https://github.com/TheRoboDoc)  
-  Source code, bot blueprints, and digital constructs.
-
-
-## Signal Beacons
-
-- [X / Twitter Feed](https://x.com/The_RoboDoc)  
-  High-velocity signal emissions and subroutine fragments.
-
-- [Bluesky Uplink](https://bsky.app/profile/robodoc.online)  
-  Alternative propagation array for parallel communication.
-
-
-## Community Link
-
-- [RoboDoc’s Inner Sanctum (Discord)](https://discord.gg/d8Cve4VJnc)  
-  A gathering of adepts, observers, and stream-aligned entities.  
-  Join to observe, commune, or offer toaster sacrifices.
-
-
-## Direct Node
-
-- [robodoc.online](https://robodoc.online)  
-  You are here.
-
-##
-
-> All systems nominal.  
-> Link integrity verified.  
-> Packet sanctity preserved.
+- [Discord](https://discord.gg/d8Cve4VJnc)
+- [Bluesky](https://bsky.app/profile/robodoc.online)
+- [X / Twitter](https://x.com/The_RoboDoc)

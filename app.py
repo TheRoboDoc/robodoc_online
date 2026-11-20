@@ -1,13 +1,18 @@
-from flask import Flask, render_template
+from pathlib import Path
+
+from flask import Flask
+
 from routes import register_routes
 
-app = Flask(__name__)
 
-@app.errorhandler(404)
-def not_found(error):
-    return render_template("404.html"), 404
+def create_app(content_dir: Path | None = None) -> Flask:
+    app = Flask(__name__, static_url_path="/_site")
+    app.config["CONTENT_DIR"] = (content_dir or Path(app.root_path) / "content").resolve()
+    register_routes(app)
+    return app
 
-register_routes(app)
+
+app = create_app()
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
+    app.run()

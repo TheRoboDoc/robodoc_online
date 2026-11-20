@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block main %}
+    {% if current %}
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+            <li><a href="{{ page_url(()) }}">Home</a></li>
+            {% for page in breadcrumbs %}
+            <li>
+                {% if loop.last %}
+                <span aria-current="page">{{ page.name }}</span>
+                {% else %}
+                <a href="{{ page_url(page.path) }}">{{ page.name }}</a>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ol>
+    </nav>
+
+    <article class="prose">
+        {{ content }}
+    </article>
+    {% else %}
+    <div class="home">
+        <article class="prose home-copy">
+            {{ content }}
+        </article>
+        <div class="home-art">
+            <img src="{{ url_for('static', filename='img/icon-512.png') }}"
+                 alt="RoboDoc's toaster avatar" width="512" height="512">
+        </div>
+    </div>
+    {% endif %}
+
+    {% if children %}
+    <section class="page-index" aria-labelledby="page-index-title">
+        <h2 id="page-index-title">{{ "In " ~ title if current else "On this site" }}</h2>
+        <ul>
+            {% for page in children %}
+            <li>
+                <a href="{{ page_url(page.path) }}">
+                    <span>{{ page.name }}</span>
+                    <span aria-hidden="true">→</span>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+{% endblock %}
