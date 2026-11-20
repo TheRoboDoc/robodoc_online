@@ -116,7 +116,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .nav-list,
 .breadcrumbs ol,
-.page-index ul {
+.page-index > ul {
     padding: 0;
     margin: 0;
     list-style: none;
@@ -343,20 +343,20 @@ main {
     max-width: none;
 }
 
-.page-index h2 {
+.page-index > h2 {
     margin: 0 0 0.75rem;
     font-size: 1.25rem;
 }
 
-.page-index li {
+.page-index > ul > li {
     border-top: 1px solid var(--border);
 }
 
-.page-index li:last-child {
+.page-index > ul > li:last-child {
     border-bottom: 1px solid var(--border);
 }
 
-.page-index a {
+.page-index > ul > li > a {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
@@ -366,9 +366,28 @@ main {
     text-decoration: none;
 }
 
-.page-index a:hover {
+.page-index > ul > li > a:hover {
     background: var(--surface);
     text-decoration: underline;
+}
+
+.download-list .page-index > h2 {
+    margin-bottom: 0.25rem;
+}
+
+.download-description p {
+    margin: 0.5rem 0 0.75rem;
+}
+
+.download-version {
+    margin: 0 0 0.75rem;
+    color: var(--muted);
+}
+
+.download-list small {
+    display: block;
+    color: var(--muted);
+    font-weight: normal;
 }
 
 @media (max-width: 52rem) {

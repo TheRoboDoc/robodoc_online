@@ -32,6 +32,35 @@
     </div>
     {% endif %}
 
+    {% if releases is not none %}
+    <div class="download-list">
+        {% for release in releases %}
+        <section class="page-index" aria-labelledby="release-{{ release.program }}">
+            <h2 id="release-{{ release.program }}">{{ release.name }}</h2>
+            {% if descriptions.get(release.program) %}
+            <div class="prose download-description">{{ descriptions[release.program] }}</div>
+            {% endif %}
+            <p class="download-version">Version {{ release.version }}</p>
+            <ul>
+                {% for artifact in release.artifacts %}
+                <li>
+                    <a href="{{ artifact_url(release, artifact) }}">
+                        <span>
+                            {{ artifact.filename }}
+                            <small>{{ artifact.target }} · {{ artifact.size_bytes | filesizeformat(true) }}</small>
+                        </span>
+                        <span aria-hidden="true">↓</span>
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% else %}
+        <p>No releases are available yet.</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
     {% if children %}
     <section class="page-index" aria-labelledby="page-index-title">
         <h2 id="page-index-title">{{ "In " ~ title if current else "On this site" }}</h2>

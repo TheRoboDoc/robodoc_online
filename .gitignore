@@ -11,7 +11,7 @@ __pycache__/
 build/
 develop-eggs/
 dist/
-downloads/
+/downloads/
 eggs/
 .eggs/
 lib/
@@ -192,3 +192,17 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+
+# Local website settings and release files
+/.idea/
+/.vscode/
+/.ssh/
+/.aws/
+.env.*
+/releases/
+*.msi
+*.exe
+*.pem
+*.key
+*.pfx
+*.p12

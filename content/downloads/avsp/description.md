@@ -1,0 +1,1 @@
+AVSP (Automatic Vulnerability Scanner and Patcher) checks Windows security settings and installed software for known issues. It compares software versions with public security advisories and lets you review available updates before installing them.
